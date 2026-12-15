@@ -150,7 +150,6 @@
     // Output fixes
     $(function () {
         JsAdmin.DD.addMoveButton = function (tr, cell, op) {
-            console.log('asd');
             if (op == 'down') {
                 cell++;
             }
@@ -168,7 +167,6 @@
 
 
         JsAdmin.DD.deleteMoveButton = function (tr, cell, op) {
-            console.log('asd1');
             if (op == 'down') {
                 cell++;
             }
@@ -189,7 +187,8 @@
             var newIndex = this.getEl().rowIndex;
             if (newIndex != this.rowIndex) {
                 var url = JsAdmin.WB_URL + "/modules/jsadmin/move_to.php";
-                url += JsAdmin.movable_rows[this.getEl().id].params + "&position=" + newIndex;
+                url += JsAdmin.movable_rows[this.getEl().id].params + "&position=" + newIndex
+                     + (JsAdmin.FTAN ? "&" + JsAdmin.FTAN : "");
                 document.body.className = String(document.body.className).replace(/(\s*)jsadmin_([a-z]+)/g, "$1") + " jsadmin_busy";
                 YAHOO.util.Connect.asyncRequest('GET', url, this, null);
             }
